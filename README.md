@@ -1,51 +1,92 @@
-# Safe Cat
+<p align="center">
+  <img src="assets/icon.png" alt="Safe Cat logo: a brown cat sleeping inside a little house" width="160">
+</p>
 
-A cat-care app for Qatif, Dammam and Khobar: find a cat sitter while you travel, host cats at home, and adopt or rehome cats.
+<h1 align="center">Safe Cat</h1>
 
-Built with React Native, Expo (SDK 58), TypeScript and Supabase (free plan). Login and profiles use Supabase; cats and hosts are still sample data for now.
+<p align="center">
+  A cat-care app for Qatif, Dammam and Khobar: find a trusted cat sitter while you travel,<br>
+  host cats in your home, and adopt or rehome cats.
+</p>
 
-## Connect Supabase (one time)
+<p align="center">
+  React Native · Expo · TypeScript · Supabase
+</p>
 
-1. In Supabase, open **SQL Editor → New query**, paste everything from `supabase/schema.sql`, and click **Run**. This creates the tables, the security rules and the photo storage.
-2. Copy `.env.example` to a new file named `.env`, and paste your **publishable key** from Supabase (green **Connect** button, or Project Settings → API Keys). The project URL is already filled in.
-3. For easy testing, turn off email confirmation: **Authentication → Sign In / Providers → Email → Confirm email** off. (Turn it back on before real users join.)
-4. Restart the app with `npx expo start -c`.
+---
 
-## Run it on your phone (free)
+## Why I built it
 
-1. Install [Node.js](https://nodejs.org) (the LTS version).
-2. Unzip this folder, open a terminal in it, and run:
-   ```bash
-   npm install
-   npx expo start
-   ```
-3. Install the **Expo Go** app on your phone and scan the QR code from the terminal.
-   Your phone and computer must be on the same WiFi.
+As a cat owner, the first question before every trip is: *who will take care of my cat?* Safe Cat brings cat owners, trusted hosts and future adopters together in one app.
 
-If Expo Go says this project's SDK version isn't supported, update Expo Go first.
+## Features
 
-## What's in it
+- **Find a cat sitter:** browse hosts by city (Qatif, Dammam, Khobar), see their home, rules, price per night and rating.
+- **Host cats at home:** hosts list their home and earn from caring for cats (cats stay at the host's home; owners drop them off).
+- **Adopt a cat:** browse cats with All / Kittens / Adults filters. Cats under 1 year old are automatically labeled as kittens.
+- **Rehome a cat:** post an adoption ad (50 SR ad fee). Adopting is free.
+- **Real accounts:** sign up and log in with email, with your name, city and roles saved to your profile.
 
-| Screen | File |
+<!-- Add screenshots: save them in assets/screenshots/ and remove the comment marks below.
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/welcome.png" width="200">
+  <img src="assets/screenshots/home.png" width="200">
+  <img src="assets/screenshots/adopt.png" width="200">
+  <img src="assets/screenshots/cat-profile.png" width="200">
+</p>
+-->
+
+## Built with
+
+| Part | Tools |
 | --- | --- |
-| Welcome: sign up / log in | `src/app/index.tsx` |
-| Home | `src/app/(tabs)/home.tsx` |
-| Find a cat sitter (city filter) | `src/app/(tabs)/sitters.tsx` |
-| Host profile + booking | `src/app/host/[id].tsx` |
-| Adopt (All / Kittens / Adults filter) | `src/app/(tabs)/adopt.tsx` |
-| Cat profile | `src/app/cat/[id].tsx` |
-| List a cat for adoption (50 SR ad fee) | `src/app/list-cat.tsx` |
-| Messages, Profile (placeholders) | `src/app/(tabs)/messages.tsx`, `profile.tsx` |
+| App | React Native, Expo (SDK 58), Expo Router, TypeScript |
+| Backend | Supabase (free plan): Auth, Postgres, Storage |
+| Security | Row-level security: each user can only change their own data |
+| Design | Custom pastel UI and logo, drawn with SVG |
 
-- **Sample data and rules:** `src/data.ts`. Cats, hosts, fees (5 SR per booking, 50 SR per adoption ad), and the kitten rule: under 1 year = kitten, 1 year and above = adult.
-- **Supabase client and login:** `src/lib/supabase.ts`, `src/lib/auth.tsx`.
-- **Database tables and security rules:** `supabase/schema.sql`.
-- **Colors and fonts:** `src/theme.ts`.
-- **Cat and home drawings, icons:** `src/components/Drawings.tsx`.
+Planned and designed by me, built with the help of AI (Claude) for the designs and code.
 
-## Next steps (from the plan)
+## Run it yourself
 
-2. Save cat profiles and photos.
-3. Real host listings and booking requests.
-4. Adoption ads and requests.
-5. Chat and daily stay photos.
+1. Install [Node.js](https://nodejs.org) (LTS) and the **Expo Go** app on your phone.
+2. Clone and install:
+   ```bash
+   git clone https://github.com/zainabalqassab48-pixel/safe-cat.git
+   cd safe-cat
+   npm install
+   ```
+3. Set up Supabase (free):
+   - Create a project, then open **SQL Editor → New query**, paste `supabase/schema.sql`, and click **Run**.
+   - Copy `.env.example` to `.env` and add your project URL and **publishable** key (never the secret key).
+4. Start the app and scan the QR code with Expo Go:
+   ```bash
+   npx expo start -c
+   ```
+   If your phone can't connect, try `npx expo start -c --tunnel`.
+
+## Project structure
+
+| What | Where |
+| --- | --- |
+| Screens | `src/app/` (Expo Router: each file is a screen) |
+| Login and Supabase client | `src/lib/auth.tsx`, `src/lib/supabase.ts` |
+| Database tables and security rules | `supabase/schema.sql` |
+| Sample cats, hosts, fees and the kitten rule | `src/data.ts` |
+| Drawings and icons | `src/components/Drawings.tsx` |
+| Colors and fonts | `src/theme.ts` |
+
+## Roadmap
+
+- [x] App screens and design
+- [x] Sign up, log in and profiles with Supabase
+- [ ] Save real cat profiles and photos
+- [ ] Real host listings and booking requests
+- [ ] Adoption ads and requests
+- [ ] Chat and daily photo updates during a stay
+
+## License
+
+MIT © Zainab Alqassab
